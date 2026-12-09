@@ -3,8 +3,7 @@
 
 import math
 
-def modification(budget, difference, gauche, null, droite, coteG, coteN, coteD):
-    print("Indiquer le choix que vous voulez du gain, plus le montant a ajouter et on affichera les statistiques")
+def modification(budget, difference, benefice, gauche, null, droite, coteG, coteN, coteD):
     print("Le montant a ajouté ne doit pas dépasser le 50% du budget prévue")
     print()
     while True:
@@ -12,23 +11,23 @@ def modification(budget, difference, gauche, null, droite, coteG, coteN, coteD):
         print(f"{gauche:<15}{null:<15}{droite:<15}")
         req = input("Votre choix?(G, N, D) : ").lower()
         print()
-        if req != "g" and req != "n" and req != "d": continue
+        if req not in ("g", "n", "d"): continue
         if difference == budget or difference < budget:
-            for i in range(10):
-                try:
-                    augmentation = int(input("Montant : "))
-                except ValueError:
-                    print("Erreur, réessayer")
-                    continue
-                if augmentation <= 0 and augmentation > (budget/2):
-                    print("Prix incorrecte")
-                    continue
-                break
-            else:
-                print("Vous avez déja essayé plusieurs fois")
-                break
-            print()
             if difference == budget:
+                for i in range(10):
+                    try:
+                        augmentation = int(input("Montant : "))
+                    except ValueError:
+                        print("Erreur, réessayer")
+                        continue
+                    if augmentation <= 0 and augmentation > (budget/2):
+                        print("Prix incorrecte")
+                        continue
+                    break
+                else:
+                    print("Vous avez déja essayé plusieurs fois")
+                    break
+                print()
                 if req == "g":
                     newG = gauche + augmentation
                     newN = null - augmentation
@@ -92,8 +91,51 @@ def modification(budget, difference, gauche, null, droite, coteG, coteN, coteD):
                     print(f"{round(gauche):<15}{round(newN):<15}{round(newD):<15}{': Mise'}")
                     print(f"{round(gauche * coteG):<15}{round(newN * coteN):<15}{round(newD * coteD):<15}{': Retour'}")
                     print(f"{'GAIN':<15}{'perte':<15}{'GAIN':<15}")
-            #elif difference < budget:
-                #A voir
+            elif difference < budget:
+                print("Benefice : {}".format(benefice))
+                print("Benefice /2 :", round(benefice/2))
+                print("Benefice /3 :", round(benefice/3))
+                separation = input("Vous voulez le divisé en combien?(1,2,3 pour les mettres dans chacun des choix) : ")
+                print()
+                if separation not in ("1", "2", "3"): continue
+                else:
+                    if separation == "1":
+                        if req == "g": gauche += benefice
+                        elif req == "n": null += benefice
+                        elif req == "d": droite += benefice
+                    elif separation == "2":
+                        if req == "g":
+                            gauche += round(benefice/2)
+                            whereBenefe = input("Où mettre le bénéfice?(N, D) : ").lower()
+                            print()
+                            if whereBenefe not in ("n", "d"): continue
+                            else:
+                                if whereBenefe == "n": null += round(benefice/2)
+                                elif whereBenefe == "d": droite += round(benefice/2)
+                        elif req == "n":
+                            null += round(benefice/2)
+                            whereBenefe = input("Où mettre le bénéfice?(G, D) : ").lower()
+                            print()
+                            if whereBenefe not in ("g", "d"): continue
+                            else:
+                                if whereBenefe == "g": gauche += round(benefice/2)
+                                elif whereBenefe == "d": droite += round(benefice/2)
+                        elif req == "d":
+                            droite += round(benefice/2)
+                            whereBenefe = input("Où mettre le bénéfice?(G, N) : ").lower()
+                            print()
+                            if whereBenefe not in ("g", "n"): continue
+                            else:
+                                if whereBenefe == "g": gauche += round(benefice/2)
+                                elif whereBenefe == "n": null += round(benefice/2)
+                    elif separation == "3":
+                        gauche += round(benefice/3)
+                        null += round(benefice/3)
+                        droite += round(benefice/3)
+                    print(f"{'GAUCHE':<15}{'NULL':<15}{'DROITE':<15}")
+                    print(f"{round(gauche):<15}{round(null):<15}{round(droite):<15}{': Mise'}")
+                    print(f"{round(gauche * coteG):<15}{round(null * coteN):<15}{round(droite * coteD):<15}{': Retour'}")
+                    print(f"{'GAIN':<15}{'GAIN':<15}{'GAIN':<15}")
         elif difference > budget:
             marge = difference - budget
             print("Budget réel :", difference)
@@ -194,7 +236,7 @@ def result():
         print(f"{valeurG:<15}{valeurN:<15}{valeurD:<15}")
         print()
         req = input("Confirmé?(O/n)").lower()
-        if req == "o": modification(budget, differenceBudget, valeurG, valeurN, valeurD, coteG, coteN, coteD)
+        if req == "o": modification(budget, differenceBudget, surbenefice, valeurG, valeurN, valeurD, coteG, coteN, coteD)
         print()
         req2 = input("Changer de valeurs?(O/n)").lower()
         if req2 != "o" and req2 != "oui": break
