@@ -223,13 +223,13 @@ def result():
         valeurN = round(budget/coteN)
         valeurD = round(budget/coteD)
         differenceBudget = valeurG + valeurN + valeurD
+        surbenefice = budget - differenceBudget #Sur bénéfice en Ar
+        print()
         if differenceBudget > budget: 
             print("Attention! Paris non-recommendé")
             print("Marge = ", differenceBudget-budget)
         elif differenceBudget == budget: print("Paris faisable")
-        else:
-            surbenefice = budget - differenceBudget #Sur bénéfice en Ar
-            print("Vous avez", surbenefice, " de bénéfice à part")
+        else: print("Vous avez", surbenefice, " de bénéfice à part")
         print()
         print("Pour les valeurs neutres")
         print(f"{'GAUCHE({})'.format(coteG):<15}{'NULL({})'.format(coteN):<15}{'DROITE({})'.format(coteD):<15}")
